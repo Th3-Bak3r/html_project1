@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f4;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #2c3e50;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 2rem;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #3498db;
+      }
+
+      /* Sections */
+      section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+      }
+
+      .divider {
+        width: 60px;
+        height: 4px;
+        background-color: #3498db;
+        margin: 0 auto;
+      }
+
+      /* About Section */
+      #about {
+        background-color: white;
+      }
+
+      .about-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .about-text h3 {
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+
+      .profile-image {
+        flex: 1;
+        text-align: center;
+      }
+
+      .profile-image img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #3498db;
+      }
+
+      /* Work Section */
+      #work {
+        background-color: #ecf0f1;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .project-image {
+        height: 200px;
+        background-color: #3498db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .project-info {
+        padding: 1.5rem;
+      }
+
+      .project-info h3 {
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+      }
+
+      /* Resume Section */
+      #resume {
+        background-color: white;
+      }
+
+      .resume-content {
+        display: flex;
+        gap: 3rem;
+      }
+
+      .education {
+        flex: 1;
+      }
+
+      .education-list {
+        list-style: none;
+      }
+
+      .education-item {
+        margin-bottom: 2rem;
+        padding-left: 1rem;
+        /*border-left: 3px solid #3498db;*/
+      }
+
+      .education-item h4 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+      }
+
+      .date {
+        color: #7f8c8d;
+        font-style: italic;
+        margin-bottom: 0.5rem;
+      }
+
+      .skills-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .skills-list li {
+        background: #3498db;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+
+      /* Audio Section */
+      .audio-section {
+        margin-top: 2rem;
+        text-align: center;
+      }
+
+      /* Contact Section */
+      #contact {
+        background-color: #ecf0f1;
+      }
+
+      .contact-container {
+        display: flex;
+        gap: 3rem;
+      }
+
+      .contact-info,
+      .contact-form {
+        flex: 1;
+      }
+
+      .contact-info h3 {
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+
+      .contact-details {
+        list-style: none;
+        margin-bottom: 2rem;
+      }
+
+      .contact-details li {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .contact-details i {
+        margin-right: 0.5rem;
+        color: #3498db;
+      }
+
+      .contact-form form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #2c3e50;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+
+      .form-group textarea {
+        height: 120px;
+        resize: vertical;
+      }
+
+      .btn {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #2980b9;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        margin: 1rem 0;
+      }
+
+      .social-links li {
+        margin: 0 1rem;
+      }
+
+      .social-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #3498db;
+      }
+
+      .copyright {
+        margin-top: 1rem;
+        color: #bdc3c7;
+        font-size: 0.9rem;
+      }
+
+      /* Table */
+      .pricing-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        background: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .pricing-table th,
+      .pricing-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .pricing-table th {
+        background-color: #3498db;
+        color: white;
+      }
+
+      .pricing-table tr:hover {
+        background-color: #f5f5f5;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-container {
+          flex-direction: column;
+        }
+
+        .nav-links {
+          margin-top: 1rem;
+        }
+
+        .nav-links li {
+          margin: 0 0.5rem;
+        }
+
+        .about-content,
+        .resume-content,
+        .contact-container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+      <div class="section-header">
+        <h2>Welcome to My Portfolio</h2>
+        <div class="divider"></div>
+        <p>
+          I'm a passionate web developer creating amazing digital experiences
+        </p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Hello, I'm John Doe</h3>
+          <p>
+            I'm a full-stack web developer with over 5 years of experience
+            creating responsive and user-friendly websites. I specialize in
+            HTML, CSS, JavaScript, and various modern frameworks.
+          </p>
+          <p>
+            My passion lies in solving complex problems and creating intuitive
+            digital experiences that make people's lives easier.
+          </p>
+
+          <!-- Local Links Example -->
+          <h4>Quick Links:</h4>
+          <ul>
+            <li><a href="#work">View My Work</a></li>
+            <li><a href="#resume">Check My Resume</a></li>
+            <li><a href="#contact">Get In Touch</a></li>
+          </ul>
+        </div>
+        <div class="profile-image">
+          <img
+            src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg"
+            alt="Profile Picture"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work">
+      <div class="section-header">
+        <h2>My Work</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image">Project 1</div>
+          <div class="project-info">
+            <h3>E-commerce Website</h3>
+           
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">Project 2</div>
+          <div class="project-info">
+            <h3>Task Management App</h3>
+         
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">Project 3</div>
+          <div class="project-info">
+            <h3>Portfolio Website</h3>
+           
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Example -->
+      <div class="audio-section">
+        <h3>Project Demo Video</h3>
+        <video width="100%" controls>
+          <source
+            src="https://videos.pexels.com/video-files/2278095/2278095-hd_1920_1080_30fps.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+        <p>
+          <em>Note: Add your actual video file to replace this placeholder</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+      <div class="section-header">
+        <h2>Resume</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="resume-content">
+        <div class="education">
+          <h3>Education</h3>
+          <ul class="education-list">
+            <li class="education-item">
+              <h4>High School Diploma</h4>
+              <div class="date">2019 - 2022</div>
+            </li>
+          </ul>
+
+          <h3>Skills</h3>
+          <ul class="skills-list">
+            <li>HTML/CSS</li>
+            <li>JavaScript</li>
+            <li>Git</li>
+            <li>UI/UX Design</li>
+          </ul>
+
+          <!-- Audio Example -->
+          <div class="audio-section">
+            <h3>My Introduction Audio</h3>
+            <audio controls>
+              <source
+                src="https://audio-previews.elements.envatousercontent.com/files/657676353/preview.mp3?response-content-disposition=attachment%3B+filename%3D%22USLML4S-velvet-night-r-b-groove.mp3%22"
+                type="audio/mpeg"
+              />
+              Your browser does not support the audio element.
+            </audio>
+            
+          </div>
+        </div>
+      </div>
+
+     
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact Me</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p>
+            Feel free to reach out for collaborations or just a friendly hello
+          </p>
+          <ul class="contact-details">
+            <li>📧 Email: john.doe@example.com</li>
+            <li>📞 Phone: +212 123-4567</li>
+            <li>📍 Location: Agadir, Morocco</li>
+          </ul>
+        </div>
+        <div class="contact-form">
+          <!-- HTML Form -->
+          <form action="#" method="POST">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="work">Work Inquiry</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="question">General Question</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <p>Connect with me on social media</p>
+        <ul class="social-links">
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+        <div class="copyright">
+          <p>&copy; 2025 John Doe. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
